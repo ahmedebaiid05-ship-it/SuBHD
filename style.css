@@ -1,0 +1,473 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Playwrite IE", cursive;
+    position: relative;
+}
+
+:root {
+    --main-color: hsl(340, 80%, 94%);
+    --main-transperant-color: hsl(340, 80%, 94%, 0.5);
+    --secoundry-color: hsla(337, 100%, 10%, 0.5);
+    --text-color: rgb(236, 41, 73);
+}
+
+.container {
+    margin: auto;
+    padding: 15px;
+}
+
+li {
+    list-style: none;
+}
+
+.back {
+    /* display: none; */
+    position: fixed;
+    width: 250%;
+    height: 100%;
+    background-color: var(--text-color);
+    left: 50%;
+    top: 50%;
+    transform: translateX(-50%) skew(0, -5deg);
+    border-radius: 50% 50% 0 0;
+    z-index: -1;
+    animation: backAni 3s ease-in-out infinite alternate;
+}
+
+@media (min-width: 768px) {
+    .container {
+        width: 750px;
+    }
+}
+
+@media (min-width: 992px) {
+    .container {
+        width: 980px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .container {
+        width: 1170px;
+    }
+}
+
+@keyframes backAni {
+    from {
+        transform: translateX(-40%) skew(0, -5deg);
+    } to {
+        transform: translateX(-60%) skew(0, 5deg);
+    }
+}
+
+/* Start Header  */
+
+header {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: 0;
+    z-index: 4;
+    animation: landingAni 3s forwards;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 100px;
+    position: relative;
+}
+
+header .container::after {
+    content: "";
+    position: absolute;
+    width: calc(100% - 30px);
+    height: 2px;
+    bottom: 0;
+    background-color: var(--main-color);
+}
+
+header .container .logo {
+    font-size: 20px;
+    color: var(--main-color);
+}
+
+header .container nav ul {
+    display: flex;
+}
+
+header .container nav ul li {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+header .container nav ul .sound {
+    border-right: solid 2px var(--main-color) ; 
+    padding: 5px;
+    margin-right: 5px;
+    cursor: pointer;
+}
+
+@media (max-width: 767px) {
+    header .container .logo {
+        font-size: 15px;
+    }
+}
+
+/* End Header */
+
+/* Start Landing  */
+
+.landing {
+    width: 100%;
+    height: 100vh;
+    background-image: url(images/IMG_6161.jpg);
+    background-size: cover;
+    position: relative;
+    animation: landingAni 3s forwards;
+}
+
+.landing::before {
+    content: "";
+    position: absolute;
+    background-color: var(--secoundry-color);
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+}
+
+.landing .text {
+    position: absolute;
+    width: 100%;
+    left: 50%;
+    top: 50%;
+    background-color: #fce4ec;
+    transform: translate(-50%, 70%);
+    text-align: center;
+    padding: 10px;
+}
+
+.landing .text h2 {
+    font-size: 40px;
+    color: var(--text-color);
+}
+
+.landing .text p {
+    color: #000;
+    font-size: 12px;
+}
+
+@media (max-width: 767px) {
+    .landing {
+        background-position: 45% ;
+    }
+
+    .landing .text h2 {
+        font-size: 20px;
+    }
+}
+
+@keyframes landingAni {
+    from {
+        margin-top: 100px;
+        opacity: 0;
+    }
+    to {
+        margin-top: 0;
+        opacity: 1;
+    }
+}
+
+/* End Landing */
+
+/* Start Cards  */
+
+.cards {
+    margin-top: 130px;
+    background-color: transparent;
+}
+
+.cards .heading {
+    text-align: center;
+    color: hsl(338, 55%, 70%);
+    margin-bottom: 130px;
+    position: relative;
+}
+
+.cards .heading::before {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    width: 300px;
+    height: 300px;
+    border: 5px solid hsl(338, 55%, 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--main-color);
+    z-index: -1;
+}
+
+.cards .heading::after {
+    content: "";
+    position: absolute;
+    width: 50%;
+    height: 5px;
+    background-color: hsl(338, 55%, 70%);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -2;
+}
+
+.cards .heading h2 {
+    width: 50%;
+    height: 100%;
+    font-size: 50px;
+    font-weight: normal;
+    z-index: 55;
+    margin: auto;
+}
+
+.cards .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 10px;
+}
+
+.cards .card {
+    border: 2px var(--text-color) solid ;
+    background-color: var(--main-color);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    cursor: pointer;
+}
+
+.cards .card .image {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    perspective: 10000px;
+}
+
+.cards .card .image::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-color: hsla(337, 100%, 10%, 1);
+    transform-origin: top;
+    transition: 1s;
+    backface-visibility: hidden;
+}
+
+.cards .card:hover .image::before {
+    transform: rotateX(-120deg); 
+    background-color: transparent;
+}
+
+.cards .card .image img,
+.cards .card .image video {
+    width: 100%;
+    height: 100%;
+}
+
+.cards .card .image .date {
+    position: absolute;
+}
+
+.cards .card .image .text {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    background-color: #fff;
+    padding: 10px;
+    font-size: 17px;
+    transform: translateY(100%);
+    font-family: "Merienda", cursive; 
+    transition: 0.3s;
+}
+
+.cards .card:hover .image .text {
+    transform: translateY(0);
+    z-index: 5555;
+}
+
+.cards .card .image .ribbon {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) skew(-10deg, -10deg);
+    color: #fff;
+    transition: 0.8s;
+}
+
+.cards .card .image:hover .ribbon {
+    opacity: 0;
+}
+
+@media (max-width: 950px) {
+    .cards {
+        margin-top: 100px;
+    }
+
+    .cards .heading::before {
+        width: 200px;
+        height: 200px;
+    }
+
+    .cards .heading::after {
+        width: 90%;
+    }
+
+    .cards .heading h2 {
+        font-size: 30px;
+    }
+
+}
+
+/* End Cards */
+
+/* Start Main Image */
+
+.main-image {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100vh;
+    z-index: 1000;
+}
+
+.main-image img,
+.main-image video {
+    position: absolute;
+    width: 400px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: OpenImage 1s forwards;
+}
+
+.main-image p {
+    position: absolute;
+    color: #000;
+    bottom: 0;
+    width: 100%;
+    font-size: 20px;
+    font-family: "Merienda", cursive; 
+    background-color: #fff;
+    padding: 20px;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.main-image p.active {
+    opacity: 0.9;
+}
+
+.main-close {
+    color: #fff;
+    position: fixed;
+    right: 20px;
+    top: 20px;
+    z-index: 1001;
+    transform: rotateX(90deg);
+    cursor: pointer;
+}
+
+.main-close.dim {
+    display: block;
+    transform: rotateX(0deg);
+}
+
+.overlay {
+    position: fixed;
+    background-color: rgb(0, 0, 0, 0.5);
+    width: 100vw;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    z-index: 999;
+    transform: translateY(-100%);
+    transition: 1s;
+}
+
+.overlay.dim {
+    transform: translateY(0);
+}
+
+.arrows {
+    width: 100px;
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%) rotateX(90deg);
+    z-index: 11400;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.arrows.active {
+    transform: translateY(-50%) rotateX(0deg);
+}
+
+.arrow {
+    color: #fff;
+}
+
+.left {
+    left: 0px;
+}
+
+.right {
+    right: 0px
+}
+
+@keyframes OpenImage {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Start Footer  */
+
+footer {
+    width: 100%;
+    background-color: hsla(337, 100%, 10%, 1);
+    color: #fff;
+    text-align: center;
+    font-family: "Merienda", cursive; 
+    padding: 20px;
+    margin-top: 50px;
+}
+
+/* End Footer  */
+
+/* End Main Image */
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+}
